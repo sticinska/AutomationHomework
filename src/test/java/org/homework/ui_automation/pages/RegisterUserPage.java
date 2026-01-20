@@ -4,7 +4,6 @@ import io.qameta.allure.Step;
 import org.homework.ui_automation.model.User;
 import org.openqa.selenium.By;
 
-
 public class RegisterUserPage extends BasePage {
 
     private final By titleMr = By.id("id_gender1");
@@ -103,7 +102,7 @@ public class RegisterUserPage extends BasePage {
         set(phoneNumberField, phoneNumber);
     }
 
-    @Step
+    @Step ("Fill the registration form with user info")
     public void fillAllUserInfo(User user) {
         if (user.getGender() != null) setTitle(user.getGender());
         if (user.getFirstname() != null) setFirstName(user.getFirstname());
@@ -120,32 +119,32 @@ public class RegisterUserPage extends BasePage {
         if (user.getBirthdate() != null) setBirthdate(user.getBirthdate());
     }
 
-    @Step
+    @Step ("Check newsletter checkbox")
     public void checkNewsletterCheckbox() {
         click(newsletterCheckbox);
     }
 
-    @Step
+    @Step ("Check special offers checkbox")
     public void checkSpecialOffersCheckbox() {
         click(specialOffersCheckbox);
     }
 
-    @Step
+    @Step ("Submit registration Form")
     public void submitRegistrationForm() {
         scrollAndClick(submitButton);
     }
 
-    @Step
+    @Step ("Assert registration was successful")
     public boolean isRegistrationSuccessful() {
         return assertVisible(registrationSuccessMessage);
     }
 
-    @Step
+    @Step ("Click continue after Registration")
     public void clickContinueAfterRegistration() {
         continueProcess();
     }
 
-    @Step
+    @Step ("Assert registration form is visible")
     public boolean isRegistrationFormVisible() {
         return assertVisible(registrationFormTitle);
     }

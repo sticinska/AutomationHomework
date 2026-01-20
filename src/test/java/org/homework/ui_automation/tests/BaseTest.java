@@ -11,6 +11,9 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
+import java.util.HashMap;
+import java.util.Map;
+
 
 public abstract class BaseTest {
     protected WebDriver driver;
@@ -20,7 +23,13 @@ public abstract class BaseTest {
 
     @BeforeMethod(alwaysRun = true)
     public void setUp() {
+
         ChromeOptions options = new ChromeOptions();
+
+        options.addArguments(
+                "--headless"
+        );
+
         driver = new ChromeDriver(options);
         driver.manage().window().maximize();
         driver.get(Environment.EXERCISE_URL);
@@ -35,7 +44,7 @@ public abstract class BaseTest {
 
     @AfterMethod(alwaysRun = true)
     public void teardown() {
-       driver.quit();
+        driver.quit();
     }
 
     protected User createAndRegisterUser() {

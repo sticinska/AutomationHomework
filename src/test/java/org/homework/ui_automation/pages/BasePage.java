@@ -67,7 +67,7 @@ public class BasePage {
     }
 
 
-    @Step
+    @Step("Confirm consent to data usage")
     public void confirmDataConsent() {
         if (!driver.findElements(dataUsageConsentButton).isEmpty()) {
             driver.findElement(dataUsageConsentButton).click();
@@ -87,36 +87,37 @@ public class BasePage {
         click(continueButton);
     }
 
-    @Step
+    @Step("Click continue after deletion")
     public void clickContinueAfterDeletion() {
         continueProcess();
     }
 
+    @Step("Delete account")
     public void deleteAccount() {
         navigateToPage("Delete Account");
     }
 
-    @Step
+    @Step("Navigate to login page")
     public void navigateToLogin() {
         navigateToPage("Login");
     }
 
-    @Step
+    @Step("Logout")
     public void logout() {
         navigateToPage("Logout");
     }
 
-    @Step
+    @Step("Assert deletion is successful")
     public boolean isDeletionSuccessful() {
         return assertVisible(deletionSuccessMessage);
     }
 
-    @Step
+    @Step("Assert user is logged in")
     public boolean isUserLoggedIn() {
         return assertVisible(loggedInTitle);
     }
 
-    @Step
+    @Step("Assert home page is visible")
     public boolean isHomePageVisible() {
         return assertVisible(homepageTitle);
     }

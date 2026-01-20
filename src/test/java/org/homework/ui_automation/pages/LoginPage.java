@@ -36,18 +36,18 @@ public class LoginPage extends BasePage {
         set(signupName, name);
     }
 
-    @Step
+    @Step ("Click login button")
     public void clickLoginButton() {
         click(loginButton);
     }
 
-    @Step
+    @Step ("Click signup button")
     public RegisterUserPage clickSignupButton() {
         click(signupButton);
         return new RegisterUserPage();
     }
 
-    @Step
+    @Step ("Sign up a unique user (generated email)")
     public RegisterUserPage signupUniqueUser(User user) {
         user.setEmail(EmailGenerator.generateUniqueEmail());
         setSignupEmail(user.getEmail());
@@ -55,14 +55,14 @@ public class LoginPage extends BasePage {
         return clickSignupButton();
     }
 
-    @Step
+    @Step ("Sign up a new user")
     public RegisterUserPage signupUser(User user) {
         setSignupEmail(user.getEmail());
         setSignupName(user.getFirstname());
         return clickSignupButton();
     }
 
-    @Step
+    @Step ("Login user")
     public void login(String email, String password) {
         setLoginEmail(email);
         setLoginPassword(password);
@@ -70,13 +70,13 @@ public class LoginPage extends BasePage {
     }
 
 
-    @Step
+    @Step ("Assert login page is visible")
     public boolean isLoginPageVisible() {
         return assertVisible(loginTitle);
     }
 
 
-    @Step
+    @Step ("Assert error message is visible")
     public boolean isErrorMessageVisible(String error) {
         return assertVisible(By.xpath("//p[contains(.,'" + error + "')]"));
     }
